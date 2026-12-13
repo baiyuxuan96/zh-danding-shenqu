@@ -14,8 +14,8 @@ A Traditional Chinese illustrated retelling of Dante's *Divine Comedy* for reade
 | `data/realms.js` | Map regions for each realm, which cantos belong to them, the figures met there, and the three main characters. |
 | `data/topics.js` | Realm introductions and the "認識但丁的世界" background articles. |
 | `data/inferno-a.js`, `inferno-b.js` | Inferno 1–34, full versions. |
-| `data/purgatorio-a.js` | Purgatorio cantos 1–17, full versions (they override the synopses of the same numbers). |
-| `data/purgatorio.js`, `paradiso.js` | Purgatorio and Paradiso, 33 cantos each, as synopses. Purgatorio 18–33 and all of Paradiso are still synopsis-only. |
+| `data/purgatorio-a.js`, `purgatorio-b.js` | Purgatorio cantos 1–17 and 18–33, full versions (they override the synopses in `purgatorio.js`). |
+| `data/purgatorio.js`, `paradiso.js` | Purgatorio and Paradiso, 33 cantos each, as synopses. All of Paradiso is still synopsis-only. |
 | `data/images.js` | Generated image registry. Do not edit by hand. |
 | `tools/` | Scripts that fetch Wikimedia Commons metadata and rebuild `images.js`. |
 
