@@ -1,0 +1,45 @@
+# 神曲之旅
+
+A Traditional Chinese illustrated retelling of Dante's *Divine Comedy* for readers aged 10–16. It is a static site with no build step: open `index.html` directly, or serve the folder with any static host (for example `python -m http.server`).
+
+## Structure
+
+| Path | Contents |
+|---|---|
+| `index.html` | Page shell. Loads the data files first, then the scripts. |
+| `css/style.css` | Visual design. Each realm has its own colour variables. `--depth` (0–1) makes Hell darker and Paradise brighter as the reader goes further. |
+| `js/app.js` | Hash router and the page views: home, realm intros, cantos, map, index, topics, credits. Also scroll reveals, parallax, and the lightbox. |
+| `js/map.js` | SVG maps of the three realms (Hell's funnel, the mountain of Purgatory, the heavenly spheres), drawn with read, current, next and unknown states. |
+| `js/progress.js` | Reading progress, kept in `localStorage` only. |
+| `data/realms.js` | Map regions for each realm, which cantos belong to them, the figures met there, and the three main characters. |
+| `data/topics.js` | Realm introductions and the "認識但丁的世界" background articles. |
+| `data/inferno-a.js`, `inferno-b.js` | Inferno 1–34, full versions. |
+| `data/purgatorio.js`, `paradiso.js` | Purgatorio and Paradiso, 33 cantos each. These are synopsis versions for now. |
+| `data/images.js` | Generated image registry. Do not edit by hand. |
+| `tools/` | Scripts that fetch Wikimedia Commons metadata and rebuild `images.js`. |
+
+## Canto fields
+
+Full version: `n, title, hook, place, where, sections[{h, p[]}], quotes[{it, zh, lines, why}], discover[{tag, t, d}], next`
+
+Synopsis version: `n, title, hook, summary, quotes?`
+
+- To upgrade a canto, add the full-version fields to its entry.
+- `discover.tag` is one of `history`, `myth`, `faith`, `dante`, `symbol` or `life`. Each tag shows as a coloured label that separates historical fact, classical myth, Christian tradition and Dante's own inventions.
+- Mark emphasis inside paragraphs with `**粗體**`.
+
+## Images
+
+- Every image comes from Wikimedia Commons, and each file was checked as "Public domain" before use. The images are Doré's engravings (1861 and 1868), Blake's watercolours (1824–27) and Botticelli's drawings (c. 1480–95), plus a few portraits.
+- To rebuild the registry:
+
+  ```
+  python tools/fetch_commons.py tools/dore.json "Category:Gustave Doré - Inferno Canto 01" …
+  python tools/build_images.py
+  ```
+
+- To use a different image for a canto, set `img: 'id'` on that canto, or set `plates: [...]` to choose its inline illustrations.
+
+## Text and copyright
+
+All retellings, explanations and quotation translations are original to this site. The quotations are translated directly from Dante's public-domain Italian text; no modern translation was used.

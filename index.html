@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>神曲之旅：跟著但丁穿越三個世界</title>
+<meta name="description" content="用插畫與故事，陪你一曲一曲走過但丁《神曲》的地獄、煉獄與天堂。為台灣的孩子與青少年而寫。">
+<meta name="theme-color" content="#120d0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://upload.wikimedia.org">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap">
+<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23120d0a'/%3E%3Cpath d='M16 5l2.6 8H27l-6.8 5 2.6 8L16 21l-6.8 5 2.6-8L5 13h8.4z' fill='%23e3b35c'/%3E%3C/svg%3E">
+</head>
+<body data-realm="home">
+<a class="skip" href="#main">跳到主要內容</a>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#/" aria-label="回到首頁">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l2.9 9H28l-7.4 5.4 2.8 9L16 21l-7.4 5.4 2.8-9L4 12h9.1z"/></svg>
+    <span>神曲之旅</span>
+  </a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">
+    <span class="sr">開啟選單</span><i></i><i></i><i></i>
+  </button>
+  <nav id="mainNav" class="mainnav" aria-label="主選單">
+    <a href="#/inferno" data-nav="inferno">地獄篇</a>
+    <a href="#/purgatorio" data-nav="purgatorio">煉獄篇</a>
+    <a href="#/paradiso" data-nav="paradiso">天堂篇</a>
+    <a href="#/map" data-nav="map">旅程地圖</a>
+    <a href="#/cantos" data-nav="cantos">全部百曲</a>
+    <a href="#/topics" data-nav="topics">認識但丁的世界</a>
+  </nav>
+</header>
+
+<div class="atmo" id="atmo" aria-hidden="true"></div>
+<main id="main" tabindex="-1"></main>
+
+<footer class="sitefoot">
+  <p>本站故事、引文翻譯與說明皆為原創撰寫；引文譯自公有領域的但丁義大利文原文。插圖為公有領域的歷史藝術作品，出處詳見 <a href="#/credits">圖片與資料來源</a>。</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog class="lightbox" id="lightbox">
+  <form method="dialog"><button class="lb-close" aria-label="關閉">×</button></form>
+  <img alt="">
+  <p class="lb-cap"></p>
+</dialog>
+
+<dialog class="mapdialog" id="mapDialog" aria-label="旅程地圖">
+  <form method="dialog"><button class="lb-close" aria-label="關閉地圖">×</button></form>
+  <div class="mapdialog-body"></div>
+</dialog>
+
+<noscript><p style="padding:2rem;color:#fff">這個網站需要開啟 JavaScript 才能閱讀。</p></noscript>
+
+<!-- 內容資料（與畫面分離，可單獨編修） -->
+<script src="data/images.js?v=5"></script>
+<script src="data/realms.js?v=5"></script>
+<script src="data/topics.js?v=5"></script>
+<script src="data/inferno-a.js?v=5"></script>
+<script src="data/inferno-b.js?v=5"></script>
+<script src="data/purgatorio.js?v=5"></script>
+<script src="data/paradiso.js?v=5"></script>
+<!-- 程式 -->
+<script src="js/progress.js?v=5"></script>
+<script src="js/map.js?v=5"></script>
+<script src="js/app.js?v=5"></script>
+</body>
+</html>

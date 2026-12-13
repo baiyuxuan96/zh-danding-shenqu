@@ -1,0 +1,3 @@
+.claude/
+tools/*.log
+__pycache__/
