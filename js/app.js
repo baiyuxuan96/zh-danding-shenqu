@@ -443,6 +443,8 @@
     document.title = (h1 && a ? h1.textContent + '｜' : '') + '神曲之旅';
     observeReveals();
     onScroll();
+    // 背景音樂：三篇各有自己的曲子，其他頁面（首頁、地圖、目錄、文章）用主選單的曲子
+    if (window.DCAudio) DCAudio.setSection(ORDER.includes(a) ? a : 'main');
   }
   window.addEventListener('hashchange', route);
 

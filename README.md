@@ -10,6 +10,8 @@ A Traditional Chinese illustrated retelling of Dante's *Divine Comedy* for reade
 | `css/style.css` | Visual design. Each realm has its own colour variables. `--depth` (0–1) makes Hell darker and Paradise brighter as the reader goes further. |
 | `js/app.js` | Hash router and the page views: home, realm intros, cantos, map, index, topics, credits. Also scroll reveals, parallax, and the lightbox. |
 | `js/map.js` | SVG maps of the three realms (Hell's funnel, the mountain of Purgatory, the heavenly spheres), drawn with read, current, next and unknown states. |
+| `js/audio.js` | Background music manager (`DCAudio`): picks the track for the current section, crossfades, and draws the floating music button. |
+| `audio/` | The four soundtracks: `main-menu.mp3` (homepage and all other pages), `inferno.mp3`, `purgatory.mp3`, `paradise.mp3`. |
 | `js/progress.js` | Reading progress, kept in `localStorage` only. |
 | `data/realms.js` | Map regions for each realm, which cantos belong to them, the figures met there, and the three main characters. |
 | `data/topics.js` | Realm introductions and the "認識但丁的世界" background articles. |
@@ -41,6 +43,17 @@ Synopsis version: `n, title, hook, summary, quotes?`
   ```
 
 - To use a different image for a canto, set `img: 'id'` on that canto, or set `plates: [...]` to choose its inline illustrations.
+
+## Music
+
+`app.js` tells `DCAudio` which section the reader is in after every page change: `inferno`, `purgatorio` or `paradiso` for the realm pages and cantos, and `main` for everything else (homepage, map, canto index, articles, credits).
+
+- Each track loops. Moving between pages of the same section never restarts it.
+- When the section changes, the new track fades in over 10 seconds while the old one fades out over 5. Each track keeps its position, so returning to a realm continues where it stopped.
+- A track is downloaded only the first time its section is visited.
+- The button in the bottom-right corner opens a popover with an on/off switch and a 0–100% volume slider (default 35%). Both are saved in `localStorage` under `dc-audio-v1`. When music is off, nothing plays and no audio is downloaded.
+- If the browser blocks autoplay, the button shows a dashed ring and a short hint, and music starts with the reader's first click, tap or key press.
+- To swap a track, replace the file in `audio/` with one of the same name, or change the paths at the top of `js/audio.js`.
 
 ## Text and copyright
 
